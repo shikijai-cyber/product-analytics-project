@@ -22,6 +22,8 @@ Read the [experiment brief and learning tasks](case-study.md) for the missing ev
 
 ## Reproduce the analysis
 
+On macOS, open **Run Checkout Funnel.command** in Finder to regenerate the CSV and chart, prepare the BigQuery query and open the chart. The launcher supports Python with Matplotlib, including the standard Anaconda installation.
+
 Use Python 3.9 or newer. The analysis uses the Python standard library and SQLite.
 
 ```bash
