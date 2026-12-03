@@ -54,7 +54,7 @@ def main():
     rows = query_funnel(synthetic_events())
     path = ROOT / "results/funnel.csv"
     with path.open("w", newline="") as output:
-        writer = csv.DictWriter(output, fieldnames=rows[0].keys())
+        writer = csv.DictWriter(output, fieldnames=rows[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     for row in rows:
