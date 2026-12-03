@@ -24,8 +24,14 @@ mkdir -p "$MPLCONFIGDIR"
 "$python_bin" make_chart.py
 "$python_bin" run_funnel.py --bigquery-sql > results/checkout_bigquery.sql
 
-printf 'Chart: %s/results/checkout-funnel.png\n' "$PWD"
+chart_path="results/checkout-funnel.png"
+if [[ -f results/ga4-funnel.csv ]]; then
+    "$python_bin" make_chart.py --ga4
+    chart_path="results/ga4-checkout-funnel.png"
+fi
+
+printf 'Chart: %s/%s\n' "$PWD" "$chart_path"
 printf 'BigQuery query: %s/results/checkout_bigquery.sql\n' "$PWD"
 if [[ "${1:-}" != "--no-open" && "$(uname -s)" == "Darwin" ]]; then
-    open "results/checkout-funnel.png"
+    open "$chart_path"
 fi
